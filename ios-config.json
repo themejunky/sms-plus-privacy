@@ -54,5 +54,16 @@
         "monthlyProductID": "com.themejunky.smsplus.ios.premium.monthly.b"
       }
     ]
+  },
+  "smsPlusSale": {
+    "enabled": true,
+    "id": "dec-2026",
+    "percentOff": 50,
+    "startAtMs": 1796083200000,
+    "endAtMs": 1796684400000,
+    "productIDs": [
+      "com.themejunky.smsplus.ios.premium.yearly.b"
+    ],
+    "minBuild": 31
   }
 }

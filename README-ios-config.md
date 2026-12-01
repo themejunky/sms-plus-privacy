@@ -213,3 +213,23 @@ Rules:
 - SMS Plus currently has no purchase/paywall analytics event pipeline; results
   can be read by product in App Store Connect after the owner enables a final
   product-to-arm mapping.
+
+## SMS Plus iOS — time-limited sale (`smsPlusSale`)
+
+Read by SMS Plus iOS from 1.0.15 (31); every other reader ignores the key.
+
+```json
+"smsPlusSale": { "enabled": true, "id": "dec-2026", "percentOff": 50,
+  "startAtMs": 1796083200000, "endAtMs": 1796684400000,
+  "productIDs": ["com.themejunky.smsplus.ios.premium.yearly.b"], "minBuild": 31 }
+```
+
+- The discount itself is the dated introductory offer of the named product in
+  App Store Connect; this block only switches the sale page, the inbox banner
+  and the countdown on. The app shows them only when StoreKit returns that
+  offer as available to the Apple Account and it matches `percentOff`.
+- `endAtMs` must not be later than the moment Apple ends the offer: use the
+  offer's `endDate` at 00:00 UTC minus one hour. If the offer's end date moves,
+  change `endAtMs` with it.
+- Window between 1 hour and 31 days. To stop the sale, delete the block or set
+  `enabled` to `false`; apps pick it up on the next foreground.
